@@ -823,6 +823,7 @@ table.crmp-tbl tbody tr:hover{background:#EEF6F5}
 .prod-total-row .prod-nome{text-transform:uppercase;font-size:11px;letter-spacing:.4px;color:var(--dark)}
 /* linha "Indicador PEX · Q1–Q3" no fim da tabela do Panorama de Frequência */
 .freq-pex-row td{background:#eef4ff !important;font-weight:800;border-top:2px solid #1d4ed8}
+.freq-pex-row+.freq-pex-row td{border-top:1px solid #bfdbfe}
 .freq-pex-row td.td-gd{color:#1e3a8a}.freq-pex-row td.td-gd small{display:block;font-size:10.5px;font-weight:600;color:var(--gray)}
 /* ── Modo apresentação ── */
 /* linha de referência da regional nos KPIs (com distrito filtrado) */
@@ -3168,27 +3169,31 @@ function renderFrequencia() {
 // 60, 80, 100, ...], do Detalhamento da Frequência (quartil por médico).
 function freqQ13Fonte() { return window.FAROL_Q13 || {}; } // Farol da Frequência (farol-frequencia/dados/freq_q13.js)
 var FREQ_Q13_PREF = /^1(103|163)/;
-function freqQ13Soma(ciclo, prefixo) {
+var FREQ_Q13_LINHAS = [['NEXUS', '1103'], ['VITAL', '1163']]; // uma linha do indicador por linha de produto; nunca o total somado (pedido de 03/12/2026)
+function freqQ13Soma(ciclo, prefixo, linha) {
   var c = freqQ13Fonte()[ciclo]; if (!c) return null;
   var ss = c.setores || c, t = [0, 0, 0, 0, 0, 0, 0, 0], n = 0;
   Object.keys(ss).forEach(function(k) {
-    if (!FREQ_Q13_PREF.test(k) || (prefixo && k.substring(0, 6) !== prefixo)) return;
+    if (!FREQ_Q13_PREF.test(k) || (prefixo && k.substring(0, 6) !== prefixo) || (linha && k.substring(0, 4) !== linha)) return;
     for (var i = 0; i < 8; i++) t[i] += +ss[k][i] || 0;
     n++;
   });
   return n && t[0] ? { n: t[0], cf: t[1], f: t.slice(2), cob: t[1] / t[0] * 100, setores: n } : null;
 }
 function freqQ13Linha(ciclo, cicloAnt, prefixo, porSetor) {
-  var q = freqQ13Soma(ciclo, prefixo); if (!q) return '';
-  var qa = cicloAnt ? freqQ13Soma(cicloAnt, prefixo) : null;
-  var cls = q.cob >= 90 ? 'ok' : (q.cob >= 80 ? 'warn' : 'crit'), cor = { ok: '#15803d', warn: '#b45309', crit: '#b91c1c' }[cls];
-  var h = '<tr class="freq-pex-row"><td class="td-gd">🎯 Indicador PEX · Q1–Q3<small>' + freqFmt(q.cf) + ' de ' + freqFmt(q.n) + ' médicos Q1–Q3 com frequência · meta 90%</small></td>' +
-    '<td>' + (porSetor ? 'Q1–Q3' : q.setores) + '</td><td>' + freqFmt(q.n) + '</td>' +
-    q.f.map(function(v) { return '<td>' + freqFmt(v) + '</td>'; }).join('') +
-    '<td><span style="color:' + cor + ';font-weight:800">' + q.cob.toFixed(1).replace('.', ',') + '%</span> ' +
-    '<span class="crm-bar-wrap"><span class="crm-bar-fill ' + cls + '" style="width:' + Math.min(100, q.cob) + '%"></span></span></td>';
-  if (cicloAnt) h += '<td>' + freqDeltaHtml(q.cob, qa ? qa.cob : null) + '</td>';
-  return h + '</tr>';
+  return FREQ_Q13_LINHAS.map(function(par) {
+    var q = freqQ13Soma(ciclo, prefixo, par[1]); if (!q) return '';
+    var qa = cicloAnt ? freqQ13Soma(cicloAnt, prefixo, par[1]) : null;
+    var cls = q.cob >= 90 ? 'ok' : (q.cob >= 80 ? 'warn' : 'crit'), cor = { ok: '#15803d', warn: '#b45309', crit: '#b91c1c' }[cls];
+    var h = '<tr class="freq-pex-row"><td class="td-gd">🎯 Indicador PEX · Q1–Q3 — ' + (par[0] === 'NEXUS' ? '🟢 NEXUS' : '🔴 VITAL') +
+      '<small>' + freqFmt(q.cf) + ' de ' + freqFmt(q.n) + ' médicos Q1–Q3 com frequência · meta 90%</small></td>' +
+      '<td>' + (porSetor ? 'Q1–Q3' : q.setores) + '</td><td>' + freqFmt(q.n) + '</td>' +
+      q.f.map(function(v) { return '<td>' + freqFmt(v) + '</td>'; }).join('') +
+      '<td><span style="color:' + cor + ';font-weight:800">' + q.cob.toFixed(1).replace('.', ',') + '%</span> ' +
+      '<span class="crm-bar-wrap"><span class="crm-bar-fill ' + cls + '" style="width:' + Math.min(100, q.cob) + '%"></span></span></td>';
+    if (cicloAnt) h += '<td>' + freqDeltaHtml(q.cob, qa ? qa.cob : null) + '</td>';
+    return h + '</tr>';
+  }).join('');
 }
 // encaixa a linha no fim da tabela (antes do último </tbody>)
 function freqComLinhaPex(tabela, ciclo, cicloAnt, prefixo) {
