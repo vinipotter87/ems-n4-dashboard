@@ -1991,7 +1991,7 @@ async function abrirVisitasGD() {
 // anterior, a página compara os ciclos entre si (evolução).
 // Setores: setor|nome|linha|regional|painel|f0|f20|f40|f60|f80|f100|cob
 
-var FREQ_CICLOS_ORDEM = ['AGO', 'SET', 'OUT'];
+var FREQ_CICLOS_ORDEM = ['AGO', 'SET', 'OUT', 'NOV'];
 var FREQ_CICLO = FREQ_CICLOS_ORDEM[FREQ_CICLOS_ORDEM.length - 1];
 var FREQ_GD = {"110501": "Larissa de Melo Poubel Gomes", "110502": "Carla Patricia de Melo Ziviani", "116501": "Julio Cesar dos Santos Oliveira", "116502": "Rafael Oliveira Almeida"};
 var FREQ_SETORES_RAW = {
@@ -2090,12 +2090,45 @@ var FREQ_SETORES_RAW = {
 11650206|Natalia Cristina Rabelo de Paula Bueno|VITAL|LESTE|250|9|0|9|36|55|141|78
 11650207|Mariana Rezende de Souza Lucas Peixoto|VITAL|LESTE|247|4|0|7|38|50|148|80
 11650208|Fernanda Flavia Xavier|VITAL|LESTE|256|0|2|12|39|64|139|79
-11650209|Andre Luiz de Paiva|VITAL|LESTE|241|0|3|12|25|93|108|83`
+11650209|Andre Luiz de Paiva|VITAL|LESTE|241|0|3|12|25|93|108|83`,
+  NOV: `11050101|Katia Alves da Silva Teixeira|NEXUS|LESTE|253|3|12|16|41|71|110|72
+11050102|Andre Oliveira Tardin|NEXUS|LESTE|264|3|8|26|40|61|126|71
+11050103|Leandro Cesar Caetano|NEXUS|LESTE|246|0|1|3|27|43|172|87
+11050104|Carlos Andre Oliveira Godinho|NEXUS|LESTE|245|0|1|4|18|38|184|91
+11050105|Laryssa De Moraes Rodrigues|NEXUS|LESTE|239|22|45|47|92|18|15|14
+11050106|Fernando Assis Silva|NEXUS|LESTE|225|0|3|15|34|110|63|77
+11050107|Thiago Medeiros Zacaron|NEXUS|LESTE|256|2|2|16|30|82|124|80
+11050201|Gabriela Salomao Xavier Bastos|NEXUS|LESTE|234|2|17|17|51|68|79|63
+11050202|Victoria Bessa Alvarenga Lima|NEXUS|LESTE|250|5|7|15|32|56|135|76
+11050203|Marina de Paula Braz|NEXUS|LESTE|234|2|5|13|33|67|114|77
+11050204|Renata Lydiane Soares Silva|NEXUS|LESTE|233|7|31|109|79|6|1|3
+11050205|Jessica Lara Santos de Oliveira|NEXUS|LESTE|232|5|6|7|12|30|172|87
+11050206|Fabiane de Souza Santos|NEXUS|LESTE|231|6|1|7|4|31|182|92
+11050207|Claudio Murilo dos Santos Junior|NEXUS|LESTE|240|0|1|3|14|45|177|92
+11050208|Larissa Pires de Souza Lima|NEXUS|LESTE|226|1|1|13|13|84|114|88
+11050209|Natalia Andrade Filordi|NEXUS|LESTE|233|0|2|8|28|71|124|84
+11650101|Rusllany Faria Picoli Sperandio|VITAL|LESTE|250|2|6|11|30|60|141|80
+11650102|VAGO|VITAL|LESTE|235|0|2|20|40|173|0|74
+11650103|Marcos Gomes Dolabela Filho|VITAL|LESTE|247|1|0|12|31|83|120|82
+11650104|Nayara Sann Silva Rodrigues|VITAL|LESTE|248|0|2|9|33|82|122|82
+11650105|Daniela Monferarri Costa|VITAL|LESTE|242|1|3|5|19|52|162|88
+11650106|Deividy Kellvy Barreto|VITAL|LESTE|251|2|1|16|48|62|122|73
+11650107|Lucas Pereira Alves|VITAL|LESTE|242|25|56|106|44|0|11|5
+11650201|VAGO|VITAL|LESTE|249|54|7|48|140|0|0|0
+11650202|Sabrina Franca Silva|VITAL|LESTE|280|12|10|15|47|87|109|70
+11650203|VAGO|VITAL|LESTE|237|4|4|27|99|103|0|43
+11650204|Disney Dias de Almeida|VITAL|LESTE|255|6|14|12|33|72|118|75
+11650205|Nathalia Aparecida Alves de Carvalho Aleme|VITAL|LESTE|254|5|4|16|36|63|130|76
+11650206|Natalia Cristina Rabelo de Paula Bueno|VITAL|LESTE|233|2|1|10|15|56|149|88
+11650207|Mariana Rezende de Souza Lucas Peixoto|VITAL|LESTE|244|2|2|10|29|71|130|82
+11650208|Fernanda Flavia Xavier|VITAL|LESTE|260|0|0|10|36|77|137|82
+11650209|Andre Luiz de Paiva|VITAL|LESTE|243|0|1|7|32|87|116|84`
 };
 var FREQ_NOTAS = {
   AGO: "Exportação nativa do relatório estava desabilitada pela organização; dados de agosto extraídos via leitura direta da tabela e conferidos contra os totais do próprio relatório (Painel e Cobertura).",
   SET: "Dados do export \"Resumo da Frequência\" do relatório (por Setor), com o ciclo de setembro fechado — o relatório calcula a frequência com base nos últimos 5 ciclos fechados (2026-05 a 2026-09). Totais conferidos contra o próprio relatório (Painel 7.961, Cobertura 72,3%). Setores 11050204 (Renata Lydiane Soares Silva), 11650107 (Lucas Pereira Alves) e 11050105 (Laryssa De Moraes Rodrigues) aparecem sem nenhum médico em Freq 100 (coberturas de 5%, 9% e 45%) — os três mudaram de titular em relação ao snapshot de agosto. Setor 11650201 está VAGO.",
-  OUT: "Dados do export \"Detalhamento da Frequência\" do relatório (UGN = LESTE, sem filtro de linha; export de 04/11/2026), agregados por setor, com o ciclo de outubro fechado — o relatório calcula a frequência com base nos últimos 5 ciclos fechados (2026-06 a 2026-10). Totais de Nexus + Vital conferidos: Painel 7.961, Cobertura 72,3%."
+  OUT: "Dados do export \"Detalhamento da Frequência\" do relatório (UGN = LESTE, sem filtro de linha; export de 04/11/2026), agregados por setor, com o ciclo de outubro fechado — o relatório calcula a frequência com base nos últimos 5 ciclos fechados (2026-06 a 2026-10). Totais de Nexus + Vital conferidos: Painel 7.961, Cobertura 72,3%.",
+  NOV: "Dados do export \"Detalhamento da Frequência\" do relatório (UGN = LESTE, sem filtro de linha; export de 03/12/2026), agregados por setor, com o ciclo de novembro fechado — o relatório calcula a frequência com base nos últimos 5 ciclos fechados (2026-07 a 2026-11). Totais de Nexus + Vital conferidos: Painel 7.811, Cobertura 70,0%."
 };
 
 function freqCls(v) {
@@ -2354,7 +2387,7 @@ function renderFrequencia() {
 // sem filtro, por setor com distrito filtrado. Só aparece nos meses que
 // têm snapshot em FREQ_SETORES_RAW.
 // FREQ_Q13_PEX:INICIO (gerado por scripts/atualizar_freq_q13.py — não editar à mão)
-window.FREQ_Q13_PEX = {"OUT":{"data":"2026-11-04","setores":{"11050101":[79,69,1,1,2,6,16,53,14,14,15,14,50,41],"11050102":[66,61,0,0,3,2,8,53,9,9,16,16,41,36],"11050103":[62,60,0,1,1,0,17,43,12,12,12,12,38,36],"11050104":[80,79,0,0,0,1,7,72,12,12,21,21,47,46],"11050105":[66,23,1,2,19,21,23,0,7,1,18,3,41,19],"11050106":[79,70,0,0,3,6,14,56,8,7,26,25,45,38],"11050107":[69,61,1,2,1,4,18,43,15,14,15,13,39,34],"11050201":[69,35,5,5,10,14,17,18,9,3,19,10,41,22],"11050202":[84,75,1,2,3,3,15,60,10,8,22,22,52,45],"11050203":[61,38,0,3,5,15,23,15,16,9,16,11,29,18],"11050204":[86,4,4,15,33,30,4,0,16,2,26,1,44,1],"11050205":[90,80,2,1,1,6,11,69,14,13,27,26,49,41],"11050206":[75,71,2,0,0,2,12,59,16,15,16,15,43,41],"11050207":[48,45,1,0,0,2,6,39,7,7,10,10,31,28],"11050208":[84,69,0,0,3,12,34,35,11,9,28,24,45,36],"11050209":[91,77,0,0,4,10,39,38,17,15,29,26,45,36],"11650101":[110,105,0,0,0,5,22,83,26,26,34,33,50,46],"11650102":[97,95,0,0,0,2,13,82,20,20,30,30,47,45],"11650103":[105,91,0,0,8,6,36,55,21,20,31,27,53,44],"11650104":[124,112,0,0,4,8,21,91,29,25,40,40,55,47],"11650105":[110,105,0,1,1,3,10,95,25,25,35,35,50,45],"11650106":[122,104,0,1,3,14,44,60,25,23,39,36,58,45],"11650107":[119,16,5,12,43,43,16,0,25,6,40,4,54,6],"11650201":[105,66,34,0,0,5,21,45,23,20,35,17,47,29],"11650202":[110,93,0,1,3,13,50,43,24,24,35,32,51,37],"11650203":[115,109,1,0,1,4,33,76,24,24,38,35,53,50],"11650204":[112,107,0,0,0,5,26,81,25,25,36,35,51,47],"11650205":[102,93,0,1,1,7,18,75,23,23,32,30,47,40],"11650206":[122,97,4,0,3,18,31,66,25,22,40,29,57,46],"11650207":[89,80,1,0,1,7,14,66,18,17,29,27,42,36],"11650208":[115,109,0,0,2,4,23,86,24,23,37,36,54,50],"11650209":[112,102,0,0,1,9,46,56,22,21,37,33,53,48]}}};
+window.FREQ_Q13_PEX = {"OUT":{"data":"2026-11-04","setores":{"11050101":[79,69,1,1,2,6,16,53,14,14,15,14,50,41],"11050102":[66,61,0,0,3,2,8,53,9,9,16,16,41,36],"11050103":[62,60,0,1,1,0,17,43,12,12,12,12,38,36],"11050104":[80,79,0,0,0,1,7,72,12,12,21,21,47,46],"11050105":[66,23,1,2,19,21,23,0,7,1,18,3,41,19],"11050106":[79,70,0,0,3,6,14,56,8,7,26,25,45,38],"11050107":[69,61,1,2,1,4,18,43,15,14,15,13,39,34],"11050201":[69,35,5,5,10,14,17,18,9,3,19,10,41,22],"11050202":[84,75,1,2,3,3,15,60,10,8,22,22,52,45],"11050203":[61,38,0,3,5,15,23,15,16,9,16,11,29,18],"11050204":[86,4,4,15,33,30,4,0,16,2,26,1,44,1],"11050205":[90,80,2,1,1,6,11,69,14,13,27,26,49,41],"11050206":[75,71,2,0,0,2,12,59,16,15,16,15,43,41],"11050207":[48,45,1,0,0,2,6,39,7,7,10,10,31,28],"11050208":[84,69,0,0,3,12,34,35,11,9,28,24,45,36],"11050209":[91,77,0,0,4,10,39,38,17,15,29,26,45,36],"11650101":[110,105,0,0,0,5,22,83,26,26,34,33,50,46],"11650102":[97,95,0,0,0,2,13,82,20,20,30,30,47,45],"11650103":[105,91,0,0,8,6,36,55,21,20,31,27,53,44],"11650104":[124,112,0,0,4,8,21,91,29,25,40,40,55,47],"11650105":[110,105,0,1,1,3,10,95,25,25,35,35,50,45],"11650106":[122,104,0,1,3,14,44,60,25,23,39,36,58,45],"11650107":[119,16,5,12,43,43,16,0,25,6,40,4,54,6],"11650201":[105,66,34,0,0,5,21,45,23,20,35,17,47,29],"11650202":[110,93,0,1,3,13,50,43,24,24,35,32,51,37],"11650203":[115,109,1,0,1,4,33,76,24,24,38,35,53,50],"11650204":[112,107,0,0,0,5,26,81,25,25,36,35,51,47],"11650205":[102,93,0,1,1,7,18,75,23,23,32,30,47,40],"11650206":[122,97,4,0,3,18,31,66,25,22,40,29,57,46],"11650207":[89,80,1,0,1,7,14,66,18,17,29,27,42,36],"11650208":[115,109,0,0,2,4,23,86,24,23,37,36,54,50],"11650209":[112,102,0,0,1,9,46,56,22,21,37,33,53,48]}},"NOV":{"data":"2026-12-03","setores":{"11050101":[99,81,1,3,4,10,27,54,18,18,25,21,56,42],"11050102":[80,67,1,0,3,9,13,54,12,12,22,21,46,34],"11050103":[82,73,0,0,0,9,15,58,15,15,19,17,48,41],"11050104":[100,98,0,0,0,2,16,82,17,17,29,28,54,53],"11050105":[82,15,1,24,12,30,15,0,11,1,27,5,44,9],"11050106":[105,82,0,1,8,14,55,27,19,17,35,27,51,38],"11050107":[111,92,1,0,6,12,30,62,19,17,31,29,61,46],"11050201":[81,59,0,5,4,13,20,39,11,7,28,21,42,31],"11050202":[98,80,1,2,2,13,19,61,12,10,32,28,54,42],"11050203":[77,65,0,0,2,10,23,42,18,14,19,16,40,35],"11050204":[106,5,3,11,47,40,5,0,21,3,33,1,52,1],"11050205":[95,87,2,0,2,4,7,80,18,17,27,25,50,45],"11050206":[87,83,1,0,2,1,9,74,17,17,20,19,50,47],"11050207":[75,75,0,0,0,0,11,64,10,10,20,20,45,45],"11050208":[93,88,0,0,1,4,38,50,18,18,30,27,45,43],"11050209":[104,93,0,0,2,9,31,62,21,20,33,30,50,43],"11650101":[109,104,0,0,0,5,20,84,26,26,35,33,48,45],"11650102":[97,86,0,0,2,9,86,0,20,18,30,28,47,40],"11650103":[102,87,0,0,5,10,33,54,22,21,32,27,48,39],"11650104":[124,112,0,0,1,11,37,75,29,28,41,39,54,45],"11650105":[109,103,0,0,1,5,9,94,26,26,34,34,49,43],"11650106":[119,110,0,0,2,7,20,90,23,22,41,39,55,49],"11650107":[98,0,3,29,43,23,0,0,21,0,33,0,44,0],"11650201":[105,0,35,0,8,62,0,0,23,0,36,0,46,0],"11650202":[104,96,0,0,1,7,37,59,24,24,35,34,45,38],"11650203":[115,58,0,1,9,47,58,0,25,14,38,15,52,29],"11650204":[113,100,0,0,3,10,26,74,25,22,37,34,51,44],"11650205":[99,93,0,0,2,4,23,70,23,23,32,31,44,39],"11650206":[116,103,1,0,5,7,32,71,23,19,38,33,55,51],"11650207":[89,84,0,0,0,5,27,57,19,19,30,28,40,37],"11650208":[115,111,0,0,0,4,30,81,24,23,37,36,54,52],"11650209":[111,96,0,0,1,14,37,59,22,20,38,32,51,44]}}};
 // FREQ_Q13_PEX:FIM
 // ── Indicador PEX · Q1–Q3 (última linha da tabela do Panorama de Frequência) ──
 // A tabela é o painel inteiro (Q1 a Q4); o PEX só pontua a frequência dos médicos Q1–Q3, com meta
