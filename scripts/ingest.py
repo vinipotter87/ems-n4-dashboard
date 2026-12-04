@@ -9,7 +9,7 @@ Uso:
     python scripts/ingest.py --crm-chave --mes JUL   (publica Rx Mercado/Market Share do CRM Chave)
 """
 
-import os, sys, json, argparse, io
+import os, sys, json, argparse, io, re
 from pathlib import Path
 from dotenv import load_dotenv
 
@@ -864,21 +864,22 @@ def get_medalha_url(url: str) -> str | None:
 
 
 def encontrar_pex(folder_id: str, mes: str) -> dict | None:
-    """Encontra o arquivo PEX do mês na pasta (ex: 'PEX FEV.xlsx')."""
+    """Encontra o arquivo PEX do mês na pasta (ex: 'PEX FEV.xlsx', 'PEX OUTUBRO.xlsx'). Ignora os arquivos LESTE.
+    Sem arquivo do mês devolve None: nunca cai em outro mês (antes o fallback pegava qualquer xlsx da pasta,
+    e um `--pex --mes OUT` sem arquivo de outubro gravaria o PEX de julho na aba pex_OUT)."""
     arquivos = listar_arquivos(folder_id)
     meses_map = {
         "JAN": ["jan","janeiro"], "FEV": ["fev","fevereiro"],
         "MAR": ["mar","marco","março"], "ABR": ["abr","abril"],
         "MAI": ["mai","maio"], "JUN": ["jun","junho"],
+        "JUL": ["jul","julho"], "AGO": ["ago","agosto"],
+        "SET": ["set","setembro"], "OUT": ["out","outubro"],
+        "NOV": ["nov","novembro"], "DEZ": ["dez","dezembro"],
     }
     termos = meses_map.get(mes.upper(), [mes.lower()])
     for a in arquivos:
         nome = a["name"].lower()
-        if "pex" in nome and "leste" not in nome and any(t in nome for t in termos):
-            return a
-    # Fallback: qualquer xlsx na pasta (exclui arquivos LESTE)
-    for a in arquivos:
-        if a["name"].lower().endswith((".xlsx", ".xls", ".xlsm")) and "leste" not in a["name"].lower():
+        if "pex" in nome and "leste" not in nome and any(re.search(r"(?<![a-z])" + t + r"(?![a-z])", nome) for t in termos):
             return a
     return None
 
